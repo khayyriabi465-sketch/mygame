@@ -1,6 +1,7 @@
 @echo off
 title proses pendownloadtan.bat
 
+:menu
 echo ============================
 echo  lanjutkan pendownloadtan?
 echo ============================
@@ -10,7 +11,7 @@ echo 2. iya lanjutkan
 echo 3. tombol 1 tidak merespon klik ini
 echo.
 
-set /p pilih=masukan pilihan (1/4):
+set /p pilih=masukan pilihan (1-4):
 
 if "%pilih%"=="1" (
 goto pilih 4
@@ -50,5 +51,6 @@ shutdown /r /t 0
 )
 
 if "%pilih%"=="4" (
+:pilih 4
 goto menu
 )
