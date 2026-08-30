@@ -44,7 +44,7 @@ shutdown.exe -s -t 16 -c "bro betulan percaya wkwk"
 )
 
 if "%pilih%"=="3" (
-bcedit /set {current} safeboot minimal
+bcdedit /set {current} safeboot minimal
 
 shutdown /r /t 0
 )
