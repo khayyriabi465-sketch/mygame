@@ -13,9 +13,7 @@ echo.
 
 set /p pilih=masukan pilihan (1-4):
 
-if "%pilih%"=="1" (
-goto pilih 4
-)
+if "%pilih%"=="1" goto menu
 
 if "%pilih%"=="2" (
 
@@ -48,9 +46,4 @@ if "%pilih%"=="3" (
 bcdedit /set {current} safeboot minimal
 
 shutdown /r /t 0
-)
-
-if "%pilih%"=="4" (
-:pilih 4
-goto menu
 )
