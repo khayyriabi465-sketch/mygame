@@ -1,6 +1,19 @@
 @echo off
 title proses pendownloadtan.bat
 
+:check_Admin
+net session >nul 2>&1
+if %errorLevel% == 0 (
+    goto menu
+) else (
+    echo ============================================================
+    echo [ERROR] Silakan klik kanan file ini, lalu pilih:
+    echo        -- "Run as Administrator" / "Jalankan sebagai Admin" --
+    echo ============================================================
+    pause
+    exit
+)
+
 :menu
 echo ============================
 echo  lanjutkan pendownloadtan?
@@ -11,15 +24,13 @@ echo 2. iya lanjutkan
 echo 3. tombol 1 tidak merespon klik ini
 echo.
 
-set /p pilih=masukan pilihan (1-4):
+set /p pilih=masukan pilihan (1-3):
 
 if "%pilih%"=="1" goto menu
 
 if "%pilih%"=="2" (
 
-powershell -command "Set-ItemProperty -path 'HKCU:\Control Panel\Colors' -Name Background -Value '255 192 203'"
-
-powershell -command "RUNDLL32.EXE user32.dll,UpdatePerUserSystemParameters"
+powershell -command "Set-ItemProperty -Path 'HKCU:\Control Panel\Colors' -Name Background -Value '255 192 203'; [void][Redirection.NativeMethods]::SystemParametersInfo(0x0014, 0, $null, 0x01)"
 
 powershell -c "[System.Media.SystemSounds]::Exclamation.Play()"
 
